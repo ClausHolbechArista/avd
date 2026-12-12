@@ -1,8 +1,8 @@
 [project]
-name = "pyavd"
+name="pyavd"
 dynamic = ["version"]
-authors = [{ name = "Arista Networks", email = "avd-dev@arista.com" }]
-description = "Arista AVD"
+authors=[{ name = "Arista Networks", email = "avd-dev@arista.com"}]
+description="Arista AVD"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["pyavd/LICENSE"]
@@ -80,11 +80,13 @@ include-package-data = true
 include = ["pyavd*"]
 
 [tool.setuptools.dynamic]
-version = { attr = "pyavd.__version__" }
+version = {attr = "pyavd.__version__"}
 
 [dependency-groups]
 # helping pdm generate the flat list of requirements in prek
-self = ["pyavd==6.6.0.dev1"]
+self = [
+  "pyavd==6.6.0.dev1"
+]
 
 [tool.black]
 # Black has been replaced with Ruff.
@@ -101,7 +103,9 @@ skip_gitignore = true
 line_length = 160
 known_first_party = ["pyavd", "schema_tools"]
 
-extend_skip_glob = ["pyavd/_cv/api/**/*"]
+extend_skip_glob = [
+  "pyavd/_cv/api/**/*"
+]
 
 [tool.ruff]
 # Extend the `pyproject.toml` file in the parent directory...
