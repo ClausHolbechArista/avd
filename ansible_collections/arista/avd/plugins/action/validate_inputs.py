@@ -46,6 +46,11 @@ try:
     from pyavd._utils.filtered_map_view import FilteredMapView
 
     HAS_PYAVD = True
+    PYAVD_UTILS_SCHEMA_MAP: dict[SCHEMA_NAME, SchemaName] = {
+        "avd_design": SchemaName.AvdDesign,
+        "cv_deploy": SchemaName.CvDeploy,
+        "eos_config": SchemaName.EosConfig,
+    }
 except ImportError:
     HAS_PYAVD = False
 
@@ -110,11 +115,6 @@ SCHEMA_NAME = Literal["avd_design", "eos_config", "cv_deploy"]
 SCHEMA_KEY_MAP = {
     "eos_config": {"inventory_hostname", *EOS_CLI_CONFIG_GEN_ROLE_KEYS, *EOS_CLI_CONFIG_GEN_INPUT_KEYS},
     "cv_deploy": {"inventory_hostname", *CV_DEPLOY_INPUT_KEYS},
-}
-PYAVD_UTILS_SCHEMA_MAP: dict[SCHEMA_NAME, SchemaName] = {
-    "avd_design": SchemaName.AvdDesign,
-    "cv_deploy": SchemaName.CvDeploy,
-    "eos_config": SchemaName.EosConfig,
 }
 
 # TODO: Create a single pyavd_utils logger.
