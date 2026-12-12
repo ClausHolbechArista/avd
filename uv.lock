@@ -26,6 +26,10 @@ resolution-markers = [
 exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P7D"
 
+[options.exclude-newer-package]
+pyavd-utils = { timestamp = "0001-01-01T00:00:00Z", span = "PT0S" }
+pyavd-utils-gen = { timestamp = "0001-01-01T00:00:00Z", span = "PT0S" }
+
 [manifest]
 members = [
     "avd-dev",
@@ -437,8 +441,8 @@ dev = [
     { name = "molecule-plugins", extras = ["docker"], specifier = ">=25.8.12" },
     { name = "netaddr", specifier = ">=0.7.19" },
     { name = "prek", specifier = "==0.6.0" },
-    { name = "pyavd-utils", git = "https://github.com/ClausHolbechArista/pyavd-utils?rev=prefix-keys" },
-    { name = "pyavd-utils-gen", git = "https://github.com/ClausHolbechArista/pyavd-utils?subdirectory=python%2Fpyavd-utils-gen&rev=prefix-keys" },
+    { name = "pyavd-utils", specifier = "==0.0.15" },
+    { name = "pyavd-utils-gen", specifier = "==0.0.15" },
     { name = "pylint", specifier = ">=4.1.4" },
     { name = "pytest", specifier = ">=9.1.0" },
     { name = "pytest-asyncio", specifier = ">=1.3.0" },
@@ -463,7 +467,7 @@ doc = [
     { name = "mkdocs-material-extensions" },
     { name = "mkdocs-same-dir" },
     { name = "mkdocstrings", extras = ["python"] },
-    { name = "pyavd-utils-gen", git = "https://github.com/ClausHolbechArista/pyavd-utils?subdirectory=python%2Fpyavd-utils-gen&rev=prefix-keys" },
+    { name = "pyavd-utils-gen", specifier = "==0.0.15" },
     { name = "pymdown-extensions" },
     { name = "pyyaml", specifier = ">=6.0.0" },
     { name = "pyyaml", marker = "python_full_version >= '3.15'", specifier = ">=6.0.4" },
@@ -480,7 +484,7 @@ pytest = [
     { name = "anta", specifier = "==1.11.0" },
     { name = "deepmerge", specifier = ">=1.1.0" },
     { name = "jsonschema-rs", specifier = ">=0.46.0" },
-    { name = "pyavd-utils-gen", git = "https://github.com/ClausHolbechArista/pyavd-utils?subdirectory=python%2Fpyavd-utils-gen&rev=prefix-keys" },
+    { name = "pyavd-utils-gen", specifier = "==0.0.15" },
     { name = "pytest", specifier = ">=9.1.0" },
     { name = "pytest-asyncio", specifier = ">=1.3.0" },
     { name = "pyyaml", specifier = ">=6.0.0" },
@@ -496,7 +500,7 @@ release = [
 schema-tools = [
     { name = "deepmerge", specifier = ">=1.1.0" },
     { name = "jsonschema-rs", specifier = ">=0.46.0" },
-    { name = "pyavd-utils-gen", git = "https://github.com/ClausHolbechArista/pyavd-utils?subdirectory=python%2Fpyavd-utils-gen&rev=prefix-keys" },
+    { name = "pyavd-utils-gen", specifier = "==0.0.15" },
     { name = "pyyaml", specifier = ">=6.0.0" },
     { name = "pyyaml", marker = "python_full_version >= '3.15'", specifier = ">=6.0.4" },
     { name = "referencing", specifier = ">=0.37.0" },
@@ -2397,7 +2401,7 @@ requires-dist = [
     { name = "jinja2", specifier = ">=3.0" },
     { name = "netaddr", marker = "extra == 'ansible-collection'", specifier = ">=0.7.19" },
     { name = "pyavd", extras = ["ansible-collection"], marker = "extra == 'ansible'" },
-    { name = "pyavd-utils", git = "https://github.com/ClausHolbechArista/pyavd-utils?rev=prefix-keys" },
+    { name = "pyavd-utils", specifier = "==0.0.15" },
     { name = "python-socks", extras = ["asyncio"], specifier = ">=2.7.2" },
     { name = "pyyaml", specifier = ">=6.0.0" },
     { name = "pyyaml", marker = "python_full_version >= '3.15'", specifier = ">=6.0.4" },
@@ -2410,15 +2414,33 @@ self = [{ name = "pyavd", specifier = "==6.6.0.dev1" }]
 
 [[package]]
 name = "pyavd-utils"
-version = "0.0.14"
-source = { git = "https://github.com/ClausHolbechArista/pyavd-utils?rev=prefix-keys#17c8e5c7296fdf9b3d03c7b21b1f4d080d0aa372" }
+version = "0.0.15"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9d/5b/6386a4a422ee6b7af1607ee36466b9d9f7b758d5ac61973b26a6630e49eb/pyavd_utils-0.0.15-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:c76e0390616017f7e3785ca6cfc8f76bdb696093c998c7392487569d18ca4393", size = 1424109, upload-time = "2026-12-12T16:16:10.221Z" },
+    { url = "https://files.pythonhosted.org/packages/61/9d/4d3e17e2a1d0bada0524635e120076a8718c5751de21fedd45acc58709ac/pyavd_utils-0.0.15-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:13612e0092a6e81d9bf4036afc74d2268c964c896484bee316ef15154db63d95", size = 1356619, upload-time = "2026-12-12T16:16:11.618Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/31/8545811397067738cc9438b4b052865b4ebfacadc3690d5a97ebecdbd1c4/pyavd_utils-0.0.15-cp311-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:d8b4dad44f99e932ff848d61d59f1802de20f8fcfff87d2213dd34c8b9bcd928", size = 1497928, upload-time = "2026-12-12T16:16:13.128Z" },
+    { url = "https://files.pythonhosted.org/packages/50/7d/4c3670db1dbf468b4fa15b2c65e95a3acdf303a81567c8ff989a05a0a3bf/pyavd_utils-0.0.15-cp311-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:cd46fa0942e946ab998ab8132d80ddc6bbef90a6e2f5f81db775f90ec7fa865a", size = 1550353, upload-time = "2026-12-12T16:16:17.551Z" },
+    { url = "https://files.pythonhosted.org/packages/a3/6c/e3ba3dd7c981c1b16299b6d852e85c1649af83548fe4bfbfd4f632685212/pyavd_utils-0.0.15-cp311-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:48ca92ddf3e9e8ca61c2ccb10ea24a823831de7e6bc4dc5c97816f993f0d6312", size = 1564135, upload-time = "2026-12-12T16:16:18.874Z" },
+    { url = "https://files.pythonhosted.org/packages/26/0a/4673f380ccdc64481592fdd6653b1d0ef963d36ec7170ac72bc718965a9b/pyavd_utils-0.0.15-cp311-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:8743a4a83a58915ecbf17538271cac3ada4905e62b43c31c0c8bf64d05a2b103", size = 1647267, upload-time = "2026-12-12T16:16:20.352Z" },
+    { url = "https://files.pythonhosted.org/packages/73/de/bf2b3d529ab5fecf50b717dfeefbffcb59086873feea6ee45510546ea829/pyavd_utils-0.0.15-cp311-abi3-win_amd64.whl", hash = "sha256:82648b1a90c72f4e88ac0123770f83ad6dbed4c178110acbc90928482d162fce", size = 1242971, upload-time = "2026-12-12T16:16:21.814Z" },
+]
 
 [[package]]
 name = "pyavd-utils-gen"
-version = "0.0.14"
-source = { git = "https://github.com/ClausHolbechArista/pyavd-utils?subdirectory=python%2Fpyavd-utils-gen&rev=prefix-keys#17c8e5c7296fdf9b3d03c7b21b1f4d080d0aa372" }
+version = "0.0.15"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pyavd-utils" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/70/4d/6c336915d0a338972474c490e7d36c1f3e784927119ebc7d48c223b343a0/pyavd_utils_gen-0.0.15-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:28116329fcdf7092de73b373dd76940406e843c793c1c175b773072b34cdffa0", size = 1746711, upload-time = "2026-12-12T16:16:23.213Z" },
+    { url = "https://files.pythonhosted.org/packages/a0/1e/42f02cd8e827c308620fb5b94d18305f77b11ca3baa62f61d1c11c9c7f07/pyavd_utils_gen-0.0.15-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:c70ed395d0d3e910da20a6f98e0a6b1e3a4c7921c3f112b87fc0e46384522c73", size = 1669839, upload-time = "2026-12-12T16:16:24.619Z" },
+    { url = "https://files.pythonhosted.org/packages/1f/49/7ee7fd0eb03e03525f6e9019095ebdb3ececa253a36b5520fb581f6f1fae/pyavd_utils_gen-0.0.15-cp311-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:1e47eb53a8359419e37e42cae06fe0d97e61afab6b3276e2c345d5dd71e63a4d", size = 1834973, upload-time = "2026-12-12T16:16:25.988Z" },
+    { url = "https://files.pythonhosted.org/packages/01/20/7f7f04a8a53339188793cf7663dfa09232736bdbd721042732cd63817fd7/pyavd_utils_gen-0.0.15-cp311-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:1ead59b29213312849d617d62b7cad47973f648a1c400d537d3dbd50e91fb88c", size = 1877547, upload-time = "2026-12-12T16:16:27.542Z" },
+    { url = "https://files.pythonhosted.org/packages/16/35/85538279be9afe421bc4be1b26e12e2b1cbd26a879b86cf57350a28f98b7/pyavd_utils_gen-0.0.15-cp311-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:07ac2a38cd7c12e7db23d26e34b85a43ff8149b3569624b80345146c0562b429", size = 1899390, upload-time = "2026-12-12T16:16:28.897Z" },
+    { url = "https://files.pythonhosted.org/packages/89/26/d754cb38eba5016772db93277d0161c44812f46289734878c45ee78fa423/pyavd_utils_gen-0.0.15-cp311-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:0a7d573f885c9e5f7e9d0a5f09c5129883c444b5380caf56c9755ddc9aee16f1", size = 1969951, upload-time = "2026-12-12T16:16:30.204Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/13/e5e1607553f44d1f5ccd577030af347ffe32c63956099f99a48593d7d5cb/pyavd_utils_gen-0.0.15-cp311-abi3-win_amd64.whl", hash = "sha256:16804241593e7a81ec3add2ee8736add461d7bfdeb29789a24008c6b2f813fca", size = 1617235, upload-time = "2026-12-12T16:16:31.659Z" },
 ]
 
 [[package]]
